@@ -246,7 +246,10 @@ def main(argv: Optional[list[str]] = None) -> int:
     if args.baseline_only:
         m = run_measurement("baseline")
         save_baseline(m)
-        print(f"Baseline saved: dl={m.download_mbps} Mbps, ul={m.upload_mbps} Mbps, latency={m.latency_ms} ms")
+        if args.json:
+            print(json.dumps({"baseline": asdict(m)}, indent=2))
+        else:
+            print(f"Baseline saved: dl={m.download_mbps} Mbps, ul={m.upload_mbps} Mbps, latency={m.latency_ms} ms")
         return 0
 
     if args.vpn_only:
